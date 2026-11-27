@@ -25,5 +25,6 @@ typedef struct game_s {
 int game_loop(game_t *game);
 sfRenderWindow *window_create(void);
 void game_init(game_t *game);
+void draw_game(game_t *game);
 
 #endif /* !GAME_H_ */

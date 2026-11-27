@@ -17,8 +17,7 @@ int main(void)
     game_init(game);
     while (sfRenderWindow_isOpen(game->window)) {
         window_handle_events(game->window);
-        sfRenderWindow_clear(game->window, sfBlack);
-        sfRenderWindow_display(game->window);
+        draw_game(game);
     }
     sfRenderWindow_destroy(game->window);
     free(game);
