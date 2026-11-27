@@ -1,7 +1,15 @@
+##
+## EPITECH PROJECT, 2026
+## Makefile
+## File description:
+## Makefile
+##
+
 NAME = bonne_paire
 
 SRC = src/main.c \
-      src/window.c
+      src/window.c \
+      src/events.c
 
 OBJ = $(SRC:.c=.o)
 

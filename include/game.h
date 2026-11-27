@@ -10,12 +10,16 @@
 
     #include <CSFML/Graphics.h>
 
-    #define WINDOW_WIDTH 1280
-    #define WINDOW_HEIGHT 720
+    #define WINDOW_WIDTH 1920
+    #define WINDOW_HEIGHT 1080
     #define WINDOW_TITLE "Une bonne paire"
     #define EXIT_ERROR 84
 
+typedef struct game_s {
+    sfRenderWindow *window;
+} game_t;
+
+int game_loop(game_t *game);
 sfRenderWindow *window_create(void);
-void window_handle_events(sfRenderWindow *window);
 
 #endif /* !GAME_H_ */
