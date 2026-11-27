@@ -9,7 +9,8 @@ NAME = bonne_paire
 
 SRC = src/main.c \
       src/window.c \
-      src/events.c
+      src/events.c	\
+	  src/game.c
 
 OBJ = $(SRC:.c=.o)
 
