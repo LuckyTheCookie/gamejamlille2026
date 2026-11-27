@@ -14,11 +14,7 @@ int main(void)
 
     if (game == NULL)
         return EXIT_ERROR;
-    game->window = window_create();
-    if (game->window == NULL) {
-        free(game);
-        return EXIT_ERROR;
-    }
+    game_init(game);
     while (sfRenderWindow_isOpen(game->window)) {
         window_handle_events(game->window);
         sfRenderWindow_clear(game->window, sfBlack);

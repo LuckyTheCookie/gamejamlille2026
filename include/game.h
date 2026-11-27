@@ -14,12 +14,16 @@
     #define WINDOW_HEIGHT 1080
     #define WINDOW_TITLE "Une bonne paire"
     #define EXIT_ERROR 84
+    #define BACKGROUND_PATH "assets/background.png"
 
 typedef struct game_s {
     sfRenderWindow *window;
+    sfTexture *texture;
+    sfSprite *sprite;
 } game_t;
 
 int game_loop(game_t *game);
 sfRenderWindow *window_create(void);
+void game_init(game_t *game);
 
 #endif /* !GAME_H_ */
