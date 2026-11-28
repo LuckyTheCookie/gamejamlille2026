@@ -13,12 +13,20 @@ extends CharacterBody2D
 @export var can_glide := false
 @export var glide_speed := 80.0
 
+@export_group("Slide")
+@export var can_slide := false
+@export var slide_speed := 440.0
+@export var slide_duration := 0.7
+
 const WIDTH := 36.0
 const STAND_HEIGHT := 56.0
+const LOW_HEIGHT := 28.0
 
 var coyote_timer := 0.0
 var facing := 1.0
 var is_gliding := false
+var is_crouching := false
+var slide_timer := 0.0
 var spawn_point := Vector2.ZERO
 
 @onready var collision: CollisionShape2D = $Collision
@@ -45,9 +53,13 @@ func _physics_process(delta: float) -> void:
 
 	coyote_timer = coyote_time if is_on_floor() else coyote_timer - delta
 	velocity.y += gravity * delta
-	velocity.x = direction * speed
+	_update_slide(direction, delta)
+	if slide_timer > 0:
+		velocity.x = facing * slide_speed
+	else:
+		velocity.x = direction * speed
 
-	if Input.is_action_just_pressed(prefix + "_jump") and coyote_timer > 0:
+	if Input.is_action_just_pressed(prefix + "_jump") and coyote_timer > 0 and not is_crouching:
 		velocity.y = -jump_force
 		coyote_timer = 0
 		Sounds.play("jump")
@@ -68,8 +80,42 @@ func _physics_process(delta: float) -> void:
 func respawn() -> void:
 	global_position = spawn_point
 	velocity = Vector2.ZERO
+	slide_timer = 0
+	_set_crouching(false)
 	reset_physics_interpolation()
 	Sounds.play("fall")
+
+
+func _update_slide(direction: float, delta: float) -> void:
+	if not can_slide:
+		return
+	if not is_crouching and is_on_floor() and direction != 0 \
+			and Input.is_action_just_pressed(prefix + "_down"):
+		slide_timer = slide_duration
+		_set_crouching(true)
+		Sounds.play("slide")
+	if not is_crouching:
+		return
+	slide_timer -= delta
+	if not is_on_floor() or is_on_wall():
+		slide_timer = 0
+	if slide_timer <= 0 and _has_room_to_stand():
+		_set_crouching(false)
+
+
+func _set_crouching(value: bool) -> void:
+	is_crouching = value
+	_set_height(LOW_HEIGHT if value else STAND_HEIGHT)
+
+
+func _has_room_to_stand() -> bool:
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(WIDTH - 2, STAND_HEIGHT - 2)
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0, global_position + Vector2(0, -STAND_HEIGHT / 2))
+	query.collision_mask = 1
+	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
 func _set_height(height: float) -> void:
@@ -79,8 +125,16 @@ func _set_height(height: float) -> void:
 
 func _animate(direction: float) -> void:
 	sprite.flip_h = facing < 0
+	if character == "fraise":
+		sprite.offset.y = -55 if is_crouching else -48
 
-	if is_gliding and not is_on_floor():
+	if is_crouching:
+		if velocity.x != 0:
+			sprite.play("fraise_slide")
+		else:
+			sprite.animation = "fraise_slide"
+			sprite.pause()
+	elif is_gliding and not is_on_floor():
 		sprite.play("banane_fly")
 	elif is_on_floor() and direction != 0:
 		sprite.play(character)
