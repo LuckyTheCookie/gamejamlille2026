@@ -14,6 +14,7 @@ const STAND_HEIGHT := 56.0
 
 var coyote_timer := 0.0
 var facing := 1.0
+var spawn_point := Vector2.ZERO
 
 @onready var collision: CollisionShape2D = $Collision
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -21,6 +22,7 @@ var facing := 1.0
 
 func _ready() -> void:
 	add_to_group("players")
+	spawn_point = global_position
 	collision.shape = RectangleShape2D.new()
 	_set_height(STAND_HEIGHT)
 	if character == "banane":
@@ -51,6 +53,13 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_animate(direction)
+
+
+func respawn() -> void:
+	global_position = spawn_point
+	velocity = Vector2.ZERO
+	reset_physics_interpolation()
+	Sounds.play("fall")
 
 
 func _set_height(height: float) -> void:

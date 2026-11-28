@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://suv50ljcgcex"]
 
 [ext_resource type="Script" uid="uid://dxudxecp7pxly" path="res://scripts/bloc.gd" id="1_68x2c"]
+[ext_resource type="Script" uid="uid://bouu1hfhs0jc" path="res://scripts/niveau.gd" id="1_3202u"]
 [ext_resource type="PackedScene" uid="uid://dh588f8pmibpg" path="res://scenes/joueur.tscn" id="2_whtc2"]
 [ext_resource type="Script" uid="uid://ce5wkxy7is1c0" path="res://scripts/camera.gd" id="3_ipwex"]
+[ext_resource type="Script" uid="uid://cl0mjtyc0ipaq" path="res://scripts/checkpoint.gd" id="6_ojrqv"]
 
 [node name="Niveau" type="Node2D" unique_id=677395570]
+position = Vector2(380, -23)
+script = ExtResource("1_3202u")
 
 [node name="Sol1" type="StaticBody2D" parent="." unique_id=1850046495]
 position = Vector2(-200, 500)
@@ -12,12 +16,17 @@ script = ExtResource("1_68x2c")
 size = Vector2(1100, 400)
 
 [node name="Banane" parent="." unique_id=1870214517 instance=ExtResource("2_whtc2")]
+position = Vector2(-27, 335)
 
 [node name="Fraise" parent="." unique_id=703629367 instance=ExtResource("2_whtc2")]
-position = Vector2(50, 0)
+position = Vector2(86, 331)
 character = "fraise"
 prefix = "p2"
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1572151700]
 position = Vector2(200, 350)
 script = ExtResource("3_ipwex")
+
+[node name="Checkpoint1" type="Area2D" parent="." unique_id=1055403399]
+position = Vector2(586, 481)
+script = ExtResource("6_ojrqv")
