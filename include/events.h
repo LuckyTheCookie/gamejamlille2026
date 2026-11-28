@@ -9,8 +9,8 @@
     #define EVENTS_H_
 
     #include <CSFML/Graphics.h>
-    #include "game.h"
+    #include "entity.h"
 
 void window_handle_events(sfRenderWindow *window, entity_t *entity);
 
-#endif /* !EVENTS_H_ */
+#endif

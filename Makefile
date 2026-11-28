@@ -9,10 +9,10 @@ NAME = bonne_paire
 
 SRC = src/main.c \
       src/window.c \
-      src/events.c	\
-	  src/game.c	\
-	  src/entity.c	\
-	  src/sprite.c
+      src/events.c \
+      src/game.c \
+      src/entity.c \
+      src/sprite.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -25,7 +25,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) -o $(NAME) $(OBJ) $(LDLIBS)
 
-$(OBJ): include/game.h
+$(OBJ): $(wildcard include/*.h)
 
 clean:
 	$(RM) $(OBJ)

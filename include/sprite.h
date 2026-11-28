@@ -13,4 +13,4 @@
 sfIntRect create_rect(int posx, int posy, int sizex, int sizey);
 void move_rect(sfIntRect *rect, int offset, int max_value);
 
-#endif /* !SPRITE_H_ */
+#endif

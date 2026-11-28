@@ -5,8 +5,7 @@
 ** sprite.c
 */
 
-
-#include "game.h"
+#include "sprite.h"
 
 sfIntRect create_rect(int posx, int posy, int sizex, int sizey)
 {

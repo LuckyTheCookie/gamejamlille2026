@@ -15,6 +15,6 @@ sfRenderWindow *window_create(void)
 
     if (window == NULL)
         return NULL;
-    sfRenderWindow_setFramerateLimit(window, 60);
+    sfRenderWindow_setFramerateLimit(window, FRAMERATE);
     return window;
 }
