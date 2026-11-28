@@ -56,8 +56,6 @@ func _set_height(height: float) -> void:
 
 func _animate(direction: float) -> void:
 	sprite.flip_h = facing < 0
-	if character == "banane":
-		sprite.offset.x = 13 * facing
 
 	if is_on_floor() and direction != 0:
 		sprite.play(character)
