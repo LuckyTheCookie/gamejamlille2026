@@ -19,6 +19,7 @@ can_glide = true
 position = Vector2(400, 477)
 character = "fraise"
 prefix = "p2"
+can_slide = true
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1572151700]
 position = Vector2(350, 407)
