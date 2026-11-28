@@ -6,21 +6,16 @@
 */
 
 #include "game.h"
-#include "events.h"
-#include "entity.h"
 
 int main(void)
 {
-    game_t *game = malloc(sizeof(game_t));
+    game_t game;
 
-    if (game == NULL)
+    if (game_init(&game) != 0) {
+        game_destroy(&game);
         return EXIT_ERROR;
-    game_init(game);
-    while (sfRenderWindow_isOpen(game->window)) {
-        game_loop(game);
     }
-    sfRenderWindow_destroy(game->window);
-    entity_destroy(game->entity);
-    free(game);
+    game_loop(&game);
+    game_destroy(&game);
     return 0;
 }

@@ -5,10 +5,7 @@
 ** events.c
 */
 
-#include <CSFML/Graphics.h>
-#include "../include/game.h"
-#include "../include/entity.h"
-#include "../include/events.h"
+#include "events.h"
 
 void window_handle_events(sfRenderWindow *window, entity_t *entity)
 {
@@ -19,9 +16,11 @@ void window_handle_events(sfRenderWindow *window, entity_t *entity)
             sfRenderWindow_close(window);
         if (event.type == sfEvtKeyPressed && event.key.code == sfKeyEscape)
             sfRenderWindow_close(window);
-        if (event.type == sfEvtKeyPressed && event.key.code == sfKeyQ)
+        if (event.type == sfEvtKeyPressed
+            && event.key.code == BANANA_KEY_LEFT)
             entity_move(entity, -1);
-        if (event.type == sfEvtKeyPressed && event.key.code == sfKeyD)
+        if (event.type == sfEvtKeyPressed
+            && event.key.code == BANANA_KEY_RIGHT)
             entity_move(entity, 1);
     }
 }
