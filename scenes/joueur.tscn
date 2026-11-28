@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dh588f8pmibpg"]
 
+[ext_resource type="Script" uid="uid://v0goqb6cb340" path="res://scripts/joueur.gd" id="1_r36ky"]
+
 [node name="Joueur" type="CharacterBody2D" unique_id=1870214517]
 collision_layer = 2
+script = ExtResource("1_r36ky")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=211981265]

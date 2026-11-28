@@ -1,3 +1,20 @@
 [gd_scene format=3 uid="uid://suv50ljcgcex"]
 
+[ext_resource type="Script" uid="uid://dxudxecp7pxly" path="res://scripts/bloc.gd" id="1_68x2c"]
+[ext_resource type="PackedScene" uid="uid://dh588f8pmibpg" path="res://scenes/joueur.tscn" id="2_whtc2"]
+
 [node name="Niveau" type="Node2D" unique_id=677395570]
+
+[node name="Sol1" type="StaticBody2D" parent="." unique_id=1850046495]
+position = Vector2(-200, 500)
+script = ExtResource("1_68x2c")
+taille = Vector2(1100, 400)
+
+[node name="Banane" parent="." unique_id=1870214517 instance=ExtResource("2_whtc2")]
+
+[node name="Fraise" parent="." unique_id=703629367 instance=ExtResource("2_whtc2")]
+apparence = "fraise"
+prefixe = "j2"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1572151700]
+position = Vector2(200, 350)
