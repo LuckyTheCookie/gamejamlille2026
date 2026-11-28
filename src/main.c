@@ -7,6 +7,7 @@
 
 #include "game.h"
 #include "events.h"
+#include "entity.h"
 
 int main(void)
 {
@@ -16,10 +17,10 @@ int main(void)
         return EXIT_ERROR;
     game_init(game);
     while (sfRenderWindow_isOpen(game->window)) {
-        window_handle_events(game->window);
-        draw_game(game);
+        game_loop(game);
     }
     sfRenderWindow_destroy(game->window);
+    entity_destroy(game->entity);
     free(game);
     return 0;
 }

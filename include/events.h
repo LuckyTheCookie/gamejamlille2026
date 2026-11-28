@@ -11,6 +11,6 @@
     #include <CSFML/Graphics.h>
     #include "game.h"
 
-void window_handle_events(sfRenderWindow *window);
+void window_handle_events(sfRenderWindow *window, entity_t *entity);
 
 #endif /* !EVENTS_H_ */
