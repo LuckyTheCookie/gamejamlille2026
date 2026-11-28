@@ -45,6 +45,10 @@ func _physics_process(delta: float) -> void:
 		coyote_timer = 0
 		Sounds.play("jump")
 
+	var camera := get_viewport().get_camera_2d()
+	if camera and camera.has_method("limit_speed"):
+		velocity.x = camera.limit_speed(self, velocity.x)
+
 	move_and_slide()
 	_animate(direction)
 

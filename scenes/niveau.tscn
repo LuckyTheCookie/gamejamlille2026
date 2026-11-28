@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dxudxecp7pxly" path="res://scripts/bloc.gd" id="1_68x2c"]
 [ext_resource type="PackedScene" uid="uid://dh588f8pmibpg" path="res://scenes/joueur.tscn" id="2_whtc2"]
+[ext_resource type="Script" uid="uid://ce5wkxy7is1c0" path="res://scripts/camera.gd" id="3_ipwex"]
 
 [node name="Niveau" type="Node2D" unique_id=677395570]
 
@@ -17,5 +18,6 @@ position = Vector2(50, 0)
 character = "fraise"
 prefix = "p2"
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1572151700]
+[node name="Camera" type="Camera2D" parent="." unique_id=1572151700]
 position = Vector2(200, 350)
+script = ExtResource("3_ipwex")
