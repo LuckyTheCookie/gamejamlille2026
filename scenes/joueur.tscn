@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://v0goqb6cb340" path="res://scripts/joueur.gd" id="1_r36ky"]
 [ext_resource type="Texture2D" uid="uid://d1gnn27se4fr8" path="res://assets/banana_run_sheet.png" id="2_2y66e"]
+[ext_resource type="Texture2D" uid="uid://u1p85gcntxlf" path="res://assets/banana_fly_sheet.png" id="3_dga13"]
 [ext_resource type="Texture2D" uid="uid://cokdy68hy52sa" path="res://assets/fraise_run_sheet.png" id="3_ivebw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dga13"]
@@ -15,6 +16,18 @@ region = Rect2(109, 0, 109, 110)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4gral"]
 atlas = ExtResource("2_2y66e")
 region = Rect2(218, 0, 109, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dd3t"]
+atlas = ExtResource("3_dga13")
+region = Rect2(0, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87o41"]
+atlas = ExtResource("3_dga13")
+region = Rect2(110, 0, 110, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0lxk"]
+atlas = ExtResource("3_dga13")
+region = Rect2(220, 0, 110, 110)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3dhft"]
 atlas = ExtResource("3_ivebw")
@@ -46,6 +59,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_3dd3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87o41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0lxk")
+}],
+"loop": 1,
+"name": &"banane_fly",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_3dhft")
 }, {
 "duration": 1.0,
@@ -67,4 +94,4 @@ script = ExtResource("1_r36ky")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=19073348]
 sprite_frames = SubResource("SpriteFrames_yk8aa")
-animation = &"banane"
+animation = &"banane_fly"

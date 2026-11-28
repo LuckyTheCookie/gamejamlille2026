@@ -17,6 +17,7 @@ size = Vector2(1100, 400)
 
 [node name="Banane" parent="." unique_id=1870214517 instance=ExtResource("2_whtc2")]
 position = Vector2(-27, 335)
+can_glide = true
 
 [node name="Fraise" parent="." unique_id=703629367 instance=ExtResource("2_whtc2")]
 position = Vector2(86, 331)
@@ -26,6 +27,7 @@ prefix = "p2"
 [node name="Camera" type="Camera2D" parent="." unique_id=1572151700]
 position = Vector2(200, 350)
 script = ExtResource("3_ipwex")
+max_zoom = 1.8
 
 [node name="Checkpoint1" type="Area2D" parent="." unique_id=1055403399]
 position = Vector2(586, 481)

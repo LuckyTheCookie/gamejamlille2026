@@ -9,11 +9,16 @@ extends CharacterBody2D
 @export var gravity := 1400.0
 @export var coyote_time := 0.1
 
+@export_group("Glide")
+@export var can_glide := false
+@export var glide_speed := 80.0
+
 const WIDTH := 36.0
 const STAND_HEIGHT := 56.0
 
 var coyote_timer := 0.0
 var facing := 1.0
+var is_gliding := false
 var spawn_point := Vector2.ZERO
 
 @onready var collision: CollisionShape2D = $Collision
@@ -47,6 +52,11 @@ func _physics_process(delta: float) -> void:
 		coyote_timer = 0
 		Sounds.play("jump")
 
+	is_gliding = can_glide and not is_on_floor() and velocity.y > 0 \
+			and Input.is_action_pressed(prefix + "_jump")
+	if is_gliding:
+		velocity.y = minf(velocity.y, glide_speed)
+
 	var camera := get_viewport().get_camera_2d()
 	if camera and camera.has_method("limit_speed"):
 		velocity.x = camera.limit_speed(self, velocity.x)
@@ -70,7 +80,9 @@ func _set_height(height: float) -> void:
 func _animate(direction: float) -> void:
 	sprite.flip_h = facing < 0
 
-	if is_on_floor() and direction != 0:
+	if is_gliding and not is_on_floor():
+		sprite.play("banane_fly")
+	elif is_on_floor() and direction != 0:
 		sprite.play(character)
 	else:
 		sprite.animation = character
