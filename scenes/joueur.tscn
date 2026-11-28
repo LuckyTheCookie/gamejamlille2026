@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dh588f8pmibpg"]
+
+[node name="Joueur" type="CharacterBody2D" unique_id=1870214517]
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=211981265]
