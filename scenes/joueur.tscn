@@ -1,9 +1,70 @@
 [gd_scene format=3 uid="uid://dh588f8pmibpg"]
 
 [ext_resource type="Script" uid="uid://v0goqb6cb340" path="res://scripts/joueur.gd" id="1_r36ky"]
+[ext_resource type="Texture2D" uid="uid://d1gnn27se4fr8" path="res://assets/banana_run_sheet.png" id="2_2y66e"]
+[ext_resource type="Texture2D" uid="uid://cokdy68hy52sa" path="res://assets/fraise_run_sheet.png" id="3_ivebw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dga13"]
+atlas = ExtResource("2_2y66e")
+region = Rect2(0, 0, 109, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqscv"]
+atlas = ExtResource("2_2y66e")
+region = Rect2(109, 0, 109, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gral"]
+atlas = ExtResource("2_2y66e")
+region = Rect2(218, 0, 109, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dhft"]
+atlas = ExtResource("3_ivebw")
+region = Rect2(0, 0, 109, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_we84t"]
+atlas = ExtResource("3_ivebw")
+region = Rect2(109, 0, 109, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eua5o"]
+atlas = ExtResource("3_ivebw")
+region = Rect2(218, 0, 109, 110)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yk8aa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dga13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqscv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gral")
+}],
+"loop": 1,
+"name": &"banane",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dhft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_we84t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eua5o")
+}],
+"loop": 1,
+"name": &"fraise",
+"speed": 5.0
+}]
 
 [node name="Joueur" type="CharacterBody2D" unique_id=1870214517]
 collision_layer = 2
 script = ExtResource("1_r36ky")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=211981265]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=19073348]
+sprite_frames = SubResource("SpriteFrames_yk8aa")
+animation = &"fraise"

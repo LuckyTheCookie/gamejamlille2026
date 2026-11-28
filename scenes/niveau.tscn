@@ -13,6 +13,7 @@ taille = Vector2(1100, 400)
 [node name="Banane" parent="." unique_id=1870214517 instance=ExtResource("2_whtc2")]
 
 [node name="Fraise" parent="." unique_id=703629367 instance=ExtResource("2_whtc2")]
+position = Vector2(50, 0)
 apparence = "fraise"
 prefixe = "j2"
 
