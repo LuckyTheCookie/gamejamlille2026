@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ce5wkxy7is1c0" path="res://scripts/camera.gd" id="3_ipwex"]
 [ext_resource type="Script" uid="uid://cl0mjtyc0ipaq" path="res://scripts/checkpoint.gd" id="6_ojrqv"]
 [ext_resource type="Script" uid="uid://bslodk7odawap" path="res://scripts/button.gd" id="6_p1wa5"]
+[ext_resource type="Script" uid="uid://d15bl6yt26dgr" path="res://scripts/camera_zone.gd" id="7_ojrqv"]
 
 [node name="Niveau" type="Node2D" unique_id=677395570]
 script = ExtResource("1_3202u")
@@ -75,3 +76,9 @@ position = Vector2(1970, 477)
 collision_mask = 2
 script = ExtResource("6_p1wa5")
 target = NodePath("../World/Bridge")
+
+[node name="SinkCameraZone" type="Area2D" parent="." unique_id=1783104928]
+position = Vector2(1580, 650)
+collision_mask = 2
+script = ExtResource("7_ojrqv")
+size = Vector2(900, 500)
