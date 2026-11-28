@@ -8,14 +8,14 @@
 [node name="Sol1" type="StaticBody2D" parent="." unique_id=1850046495]
 position = Vector2(-200, 500)
 script = ExtResource("1_68x2c")
-taille = Vector2(1100, 400)
+size = Vector2(1100, 400)
 
 [node name="Banane" parent="." unique_id=1870214517 instance=ExtResource("2_whtc2")]
 
 [node name="Fraise" parent="." unique_id=703629367 instance=ExtResource("2_whtc2")]
 position = Vector2(50, 0)
-apparence = "fraise"
-prefixe = "j2"
+character = "fraise"
+prefix = "p2"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1572151700]
 position = Vector2(200, 350)

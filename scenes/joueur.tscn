@@ -42,7 +42,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"banane",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -56,7 +56,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"fraise",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [node name="Joueur" type="CharacterBody2D" unique_id=1870214517]
@@ -67,4 +67,4 @@ script = ExtResource("1_r36ky")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=19073348]
 sprite_frames = SubResource("SpriteFrames_yk8aa")
-animation = &"fraise"
+animation = &"banane"

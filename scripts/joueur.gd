@@ -1,52 +1,67 @@
 extends CharacterBody2D
 
-@export_enum("banane", "fraise") var apparence := "banane"
-@export var prefixe := "j1"
+@export_enum("banane", "fraise") var character := "banane"
+@export var prefix := "p1"
 
-@export_group("Déplacement")
-@export var vitesse := 260.0
-@export var force_saut := 560.0
-@export var gravite := 1400.0
-@export var delai_coyote := 0.1
+@export_group("Movement")
+@export var speed := 260.0
+@export var jump_force := 560.0
+@export var gravity := 1400.0
+@export var coyote_time := 0.1
 
-const LARGEUR := 36.0
-const HAUTEUR_DEBOUT := 56.0
+const WIDTH := 36.0
+const STAND_HEIGHT := 56.0
 
-var temps_coyote := 0.0
-var direction_regard := 1.0
+var coyote_timer := 0.0
+var facing := 1.0
 
 @onready var collision: CollisionShape2D = $Collision
+@onready var sprite: AnimatedSprite2D = $Sprite
 
 
 func _ready() -> void:
-	add_to_group("joueurs")
+	add_to_group("players")
 	collision.shape = RectangleShape2D.new()
-	_regler_hauteur(HAUTEUR_DEBOUT)
+	_set_height(STAND_HEIGHT)
+	if character == "banane":
+		sprite.scale = Vector2(0.65, 0.65)
+		sprite.offset.y = -52
+	else:
+		sprite.scale = Vector2(0.55, 0.55)
+		sprite.offset.y = -48
 
 
 func _physics_process(delta: float) -> void:
-	var direction := Input.get_axis(prefixe + "_gauche", prefixe + "_droite")
+	var direction := Input.get_axis(prefix + "_left", prefix + "_right")
 	if direction != 0:
-		direction_regard = signf(direction)
+		facing = signf(direction)
 
-	temps_coyote = delai_coyote if is_on_floor() else temps_coyote - delta
-	velocity.y += gravite * delta
-	velocity.x = direction * vitesse
+	coyote_timer = coyote_time if is_on_floor() else coyote_timer - delta
+	velocity.y += gravity * delta
+	velocity.x = direction * speed
 
-	if Input.is_action_just_pressed(prefixe + "_saut") and temps_coyote > 0:
-		velocity.y = -force_saut
-		temps_coyote = 0
-		Sons.jouer("saut")
+	if Input.is_action_just_pressed(prefix + "_jump") and coyote_timer > 0:
+		velocity.y = -jump_force
+		coyote_timer = 0
+		Sounds.play("jump")
 
 	move_and_slide()
-	queue_redraw()
+	_animate(direction)
 
 
-func _regler_hauteur(hauteur: float) -> void:
-	collision.shape.size = Vector2(LARGEUR, hauteur)
-	collision.position = Vector2(0, -hauteur / 2)
+func _set_height(height: float) -> void:
+	collision.shape.size = Vector2(WIDTH, height)
+	collision.position = Vector2(0, -height / 2)
 
 
-func _draw() -> void:
-	var couleur := Color.YELLOW if apparence == "banane" else Color.RED
-	draw_rect(Rect2(-LARGEUR / 2, -HAUTEUR_DEBOUT, LARGEUR, HAUTEUR_DEBOUT), couleur)
+func _animate(direction: float) -> void:
+	sprite.flip_h = facing < 0
+	if character == "banane":
+		sprite.offset.x = 13 * facing
+
+	if is_on_floor() and direction != 0:
+		sprite.play(character)
+	else:
+		sprite.animation = character
+		sprite.pause()
+		sprite.frame = 0 if is_on_floor() else 1
