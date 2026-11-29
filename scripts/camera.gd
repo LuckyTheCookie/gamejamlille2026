@@ -24,9 +24,10 @@ func _physics_process(delta: float) -> void:
 	var middle := (first.global_position + second.global_position) / 2
 	global_position = global_position.lerp(middle + Vector2(0, -70), weight)
 
-	var distance := absf(first.global_position.x - second.global_position.x)
-	var screen_width := get_viewport_rect().size.x
-	var new_zoom := minf(max_zoom, screen_width / (distance + margin))
+	var distance := (first.global_position - second.global_position).abs()
+	var screen := get_viewport_rect().size
+	var new_zoom := minf(max_zoom, screen.x / (distance.x + margin))
+	new_zoom = minf(new_zoom, screen.y / (distance.y + margin))
 	for zone in get_tree().get_nodes_in_group("camera_zones"):
 		if zone.has_player():
 			new_zoom = minf(new_zoom, zone.zoom_level)
