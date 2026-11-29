@@ -1,11 +1,13 @@
 extends StaticBody2D
 
 @export var target: Node2D
+@export_multiline var message := ""
 
 var is_used := false
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var coin: Sprite2D = $Coin
+@onready var bubble: Label = $Message
 
 
 func hit() -> void:
@@ -21,6 +23,19 @@ func hit() -> void:
 		target.active = true
 	else:
 		_pop_coin()
+	if message != "":
+		_show_message()
+
+
+func _show_message() -> void:
+	bubble.text = message
+	bubble.offset_left = 27
+	bubble.offset_right = 27
+	bubble.show()
+	var tween := create_tween()
+	tween.tween_interval(4.0)
+	tween.tween_property(bubble, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(bubble.hide)
 
 
 func _pop_coin() -> void:

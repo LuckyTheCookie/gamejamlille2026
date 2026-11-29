@@ -10,6 +10,9 @@ extends Area2D
 @export_enum("none", "jump", "glide", "slide") var action := "none"
 @export var success_text := "Bravo !"
 
+@export var unlock: TileMapLayer
+@export_multiline var unlocked_text := ""
+
 @export var size := Vector2(300, 200):
 	set(value):
 		size = value
@@ -36,6 +39,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
+	if unlock and unlock.active and bubble.text != unlocked_text:
+		is_done = false
+		action = "none"
+		_show_text(unlocked_text)
 	var is_shown := false
 	if is_done:
 		success_timer -= delta
