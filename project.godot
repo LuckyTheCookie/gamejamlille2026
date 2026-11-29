@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="bonne-paire"
-run/main_scene="uid://suv50ljcgcex"
+run/main_scene="uid://441sxkhjhps4"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

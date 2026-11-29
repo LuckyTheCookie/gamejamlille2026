@@ -11,13 +11,13 @@
 [ext_resource type="Script" uid="uid://bouu1hfhs0jc" path="res://scripts/niveau.gd" id="level"]
 [ext_resource type="PackedScene" uid="uid://bpj720060ap72" path="res://scenes/objects/lock_door.tscn" id="lock_door"]
 [ext_resource type="PackedScene" path="res://scenes/objects/magic_block.tscn" id="magic_block"]
+[ext_resource type="AudioStream" uid="uid://c58sxapr2bag8" path="res://sons/AccordAurelio.ogg" id="music"]
 [ext_resource type="PackedScene" uid="uid://dh588f8pmibpg" path="res://scenes/joueur.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/objects/puceron.tscn" id="puceron"]
 [ext_resource type="PackedScene" path="res://scenes/objects/push_button.tscn" id="push_button"]
 [ext_resource type="TileSet" uid="uid://cjmc0bab2b32u" path="res://assets/kenney_tileset.tres" id="tiles"]
 [ext_resource type="PackedScene" path="res://scenes/objects/tip.tscn" id="tip"]
 [ext_resource type="Script" uid="uid://dw3fsigcpw5al" path="res://scripts/tile_toggle.gd" id="toggle"]
-[ext_resource type="AudioStream" path="res://sons/AccordAurelio.ogg" id="music"]
 
 [node name="Level2" type="Node2D" unique_id=2134092214]
 script = ExtResource("level")
@@ -96,30 +96,6 @@ size = Vector2(700, 500)
 position = Vector2(2916, 150)
 size = Vector2(800, 650)
 zoom_level = 0.75
-
-[node name="TipJump" parent="." unique_id=1771150094 instance=ExtResource("tip")]
-position = Vector2(405, 0)
-text = "Saute pour attraper les pièces !"
-action = "jump"
-size = Vector2(260, 200)
-text_height = 150.0
-
-[node name="TipGlide" parent="." unique_id=276282099 instance=ExtResource("tip")]
-position = Vector2(729, 0)
-text = "Banane : saute et maintiens Z
-pour planer !"
-character = "banane"
-action = "glide"
-size = Vector2(200, 200)
-text_height = 140.0
-
-[node name="TipHay" parent="." unique_id=1688888360 instance=ExtResource("tip")]
-position = Vector2(2295, 0)
-text = "Fraise : prends de l'élan
-puis appuie sur ↓"
-character = "fraise"
-action = "slide"
-size = Vector2(260, 200)
 
 [node name="TipTunnel" parent="." unique_id=673382446 instance=ExtResource("tip")]
 position = Vector2(2864, 0)
@@ -265,6 +241,6 @@ max_zoom = 1.1
 position = Vector2(1000, 216)
 size = Vector2(403.07, 100)
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2004245938]
 stream = ExtResource("music")
 autoplay = true

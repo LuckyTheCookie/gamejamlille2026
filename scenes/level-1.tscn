@@ -330,7 +330,7 @@ position = Vector2(8613, -405)
 position = Vector2(10476, -162)
 
 [node name="TipGlide" parent="." unique_id=472219539 instance=ExtResource("11_vvvef")]
-position = Vector2(8019, -378)
+position = Vector2(8136, -378)
 text = "Banane : plane jusqu'à la
 plateforme pour la 2e clé !"
 character = "banane"
