@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tip.gd" id="script"]
+
+[sub_resource type="RectangleShape2D" id="zone"]
+resource_local_to_scene = true
+size = Vector2(300, 200)
+
+[sub_resource type="StyleBoxFlat" id="bubble"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 0.97, 0.9, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.25, 0.15, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Tip" type="Area2D"]
+collision_mask = 2
+script = ExtResource("script")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -100)
+shape = SubResource("zone")
+debug_color = Color(1, 1, 0, 0.15)
+
+[node name="Bubble" type="Label" parent="."]
+z_index = 10
+offset_top = -130.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.25, 0.15, 0.1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("bubble")
+text = "Astuce"
+horizontal_alignment = 1

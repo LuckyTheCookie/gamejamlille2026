@@ -74,7 +74,15 @@ func _physics_process(delta: float) -> void:
 		velocity.x = camera.limit_speed(self, velocity.x)
 
 	move_and_slide()
+	_hit_ceiling()
 	_animate(direction)
+
+
+func _hit_ceiling() -> void:
+	for i in get_slide_collision_count():
+		var hit := get_slide_collision(i)
+		if hit.get_normal().y > 0.7 and hit.get_collider().has_method("hit"):
+			hit.get_collider().hit()
 
 
 func respawn() -> void:

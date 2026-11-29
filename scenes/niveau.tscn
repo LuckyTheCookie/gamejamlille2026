@@ -1,16 +1,27 @@
 [gd_scene format=3 uid="uid://suv50ljcgcex"]
 
-[ext_resource type="Script" uid="uid://dxudxecp7pxly" path="res://scripts/bloc.gd" id="1_68x2c"]
+[ext_resource type="PackedScene" path="res://scenes/objects/block.tscn" id="s_block"]
 [ext_resource type="Script" uid="uid://bouu1hfhs0jc" path="res://scripts/niveau.gd" id="1_3202u"]
 [ext_resource type="PackedScene" uid="uid://dh588f8pmibpg" path="res://scenes/joueur.tscn" id="2_whtc2"]
 [ext_resource type="Script" uid="uid://ce5wkxy7is1c0" path="res://scripts/camera.gd" id="3_ipwex"]
-[ext_resource type="Script" uid="uid://cl0mjtyc0ipaq" path="res://scripts/checkpoint.gd" id="6_ojrqv"]
-[ext_resource type="Script" uid="uid://bslodk7odawap" path="res://scripts/button.gd" id="6_p1wa5"]
-[ext_resource type="Script" uid="uid://d15bl6yt26dgr" path="res://scripts/camera_zone.gd" id="7_ojrqv"]
-[ext_resource type="Script" uid="uid://dbteu1ssxpwxm" path="res://scripts/tip.gd" id="8_10d36"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="s_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/objects/push_button.tscn" id="s_push_button"]
+[ext_resource type="PackedScene" path="res://scenes/objects/camera_zone.tscn" id="s_camera_zone"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tip.tscn" id="s_tip"]
+[ext_resource type="TileSet" path="res://assets/kenney_tileset.tres" id="k_tiles"]
+[ext_resource type="PackedScene" path="res://scenes/objects/magic_block.tscn" id="o_block"]
+[ext_resource type="PackedScene" path="res://scenes/objects/puceron.tscn" id="o_puceron"]
+[ext_resource type="PackedScene" path="res://scenes/objects/key.tscn" id="o_key"]
+[ext_resource type="PackedScene" path="res://scenes/objects/lock_door.tscn" id="o_lock"]
 
 [node name="Niveau" type="Node2D" unique_id=677395570]
 script = ExtResource("1_3202u")
+
+[node name="KenneyTiles" type="TileMapLayer" parent="."]
+texture_filter = 1
+position = Vector2(30, 45)
+scale = Vector2(3, 3)
+tile_set = ExtResource("k_tiles")
 
 [node name="Banane" parent="." unique_id=1870214517 instance=ExtResource("2_whtc2")]
 position = Vector2(300, 477)
@@ -28,69 +39,66 @@ script = ExtResource("3_ipwex")
 
 [node name="World" type="Node" parent="." unique_id=1193037277]
 
-[node name="Sol1" type="StaticBody2D" parent="World" unique_id=1850046495]
+[node name="Sol1" parent="World" unique_id=1850046495 instance=ExtResource("s_block")]
 position = Vector2(180, 477)
-script = ExtResource("1_68x2c")
 size = Vector2(1200, 400)
 
-[node name="Sink_left" type="StaticBody2D" parent="World" unique_id=219810499]
+[node name="Sink_left" parent="World" unique_id=219810499 instance=ExtResource("s_block")]
 position = Vector2(1380, 477)
-script = ExtResource("1_68x2c")
 size = Vector2(20, 400)
 color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 
-[node name="Sink_bottom" type="StaticBody2D" parent="World" unique_id=1682727176]
+[node name="Sink_bottom" parent="World" unique_id=1682727176 instance=ExtResource("s_block")]
 position = Vector2(1400, 857)
-script = ExtResource("1_68x2c")
 size = Vector2(360, 20)
 color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 
-[node name="Sink_right" type="StaticBody2D" parent="World" unique_id=423400644]
+[node name="Sink_right" parent="World" unique_id=423400644 instance=ExtResource("s_block")]
 position = Vector2(1760, 477)
-script = ExtResource("1_68x2c")
 size = Vector2(20, 400)
 color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 
-[node name="Bridge" type="StaticBody2D" parent="World" unique_id=154067897]
+[node name="Bridge" parent="World" unique_id=154067897 instance=ExtResource("s_block")]
 position = Vector2(1400, 477)
-script = ExtResource("1_68x2c")
 size = Vector2(360, 18)
 color = Color(0.75, 0.6, 0.35, 1)
 active = false
 
-[node name="Sol2" type="StaticBody2D" parent="World" unique_id=696439812]
+[node name="Sol2" parent="World" unique_id=696439812 instance=ExtResource("s_block")]
 position = Vector2(1780, 477)
-script = ExtResource("1_68x2c")
 size = Vector2(1200, 400)
 
-[node name="Checkpoint1" type="Area2D" parent="." unique_id=1055403399]
+[node name="Checkpoint1" parent="." unique_id=1055403399 instance=ExtResource("s_checkpoint")]
 position = Vector2(1250, 477)
-collision_mask = 2
-script = ExtResource("6_ojrqv")
 
-[node name="Checkpoint2" type="Area2D" parent="." unique_id=1885896829]
+[node name="Checkpoint2" parent="." unique_id=1885896829 instance=ExtResource("s_checkpoint")]
 position = Vector2(1860, 477)
-collision_mask = 2
-script = ExtResource("6_ojrqv")
 
-[node name="Button" type="Area2D" parent="." unique_id=1586368341 node_paths=PackedStringArray("target")]
+[node name="Button" parent="." unique_id=1586368341 node_paths=PackedStringArray("target") instance=ExtResource("s_push_button")]
 position = Vector2(1970, 477)
-collision_mask = 2
-script = ExtResource("6_p1wa5")
 target = NodePath("../World/Bridge")
 
-[node name="SinkCameraZone" type="Area2D" parent="." unique_id=1783104928]
+[node name="SinkCameraZone" parent="." unique_id=1783104928 instance=ExtResource("s_camera_zone")]
 position = Vector2(1580, 650)
-collision_mask = 2
-script = ExtResource("7_ojrqv")
 size = Vector2(900, 500)
 
-[node name="Area2D2" type="Area2D" parent="." unique_id=1685144696]
+[node name="Area2D2" parent="." unique_id=1685144696 instance=ExtResource("s_tip")]
 position = Vector2(1400, 477)
-script = ExtResource("8_10d36")
 text = "Essaye de voler en maintenant la 
 touche de saut avec
 Banane !"
 character = "banane"
 action = "glide"
 success_text = "Bravo Banane!"
+
+[node name="MagicBlock" parent="." instance=ExtResource("o_block")]
+position = Vector2(2136, 315)
+
+[node name="Puceron" parent="." instance=ExtResource("o_puceron")]
+position = Vector2(2350, 477)
+
+[node name="Key" parent="." instance=ExtResource("o_key")]
+position = Vector2(2550, 440)
+
+[node name="LockDoor" parent="." instance=ExtResource("o_lock")]
+position = Vector2(2730, 315)

@@ -16,23 +16,17 @@ extends StaticBody2D
 		active = value
 		_update()
 
-var _collision: CollisionShape2D
-
-
 func _ready() -> void:
-	_collision = CollisionShape2D.new()
-	_collision.shape = RectangleShape2D.new()
-	add_child(_collision)
 	_update()
 
 
 func _update() -> void:
 	queue_redraw()
-	if _collision == null:
+	if not is_node_ready():
 		return
-	_collision.shape.size = size
-	_collision.position = size / 2
-	_collision.set_deferred("disabled", not active)
+	$Collision.shape.size = size
+	$Collision.position = size / 2
+	$Collision.set_deferred("disabled", not active)
 
 
 func _draw() -> void:

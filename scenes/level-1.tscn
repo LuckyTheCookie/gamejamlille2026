@@ -3,11 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://b6snwxbhbprpf" path="res://assets/tilemap_packed.png" id="1_f6ksk"]
 [ext_resource type="PackedScene" uid="uid://dh588f8pmibpg" path="res://scenes/joueur.tscn" id="2_w8wmq"]
 [ext_resource type="Script" uid="uid://ce5wkxy7is1c0" path="res://scripts/camera.gd" id="3_w8wmq"]
-[ext_resource type="Script" uid="uid://bslodk7odawap" path="res://scripts/button.gd" id="s_button"]
-[ext_resource type="Script" uid="uid://cl0mjtyc0ipaq" path="res://scripts/checkpoint.gd" id="s_check"]
+[ext_resource type="PackedScene" path="res://scenes/objects/push_button.tscn" id="s_button"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="s_check"]
 [ext_resource type="Script" uid="uid://bouu1hfhs0jc" path="res://scripts/niveau.gd" id="s_niveau"]
 [ext_resource type="Script" uid="uid://dw3fsigcpw5al" path="res://scripts/tile_toggle.gd" id="s_toggle"]
-[ext_resource type="Script" uid="uid://d15bl6yt26dgr" path="res://scripts/camera_zone.gd" id="s_zone"]
+[ext_resource type="PackedScene" path="res://scenes/objects/camera_zone.tscn" id="s_zone"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_67dni"]
 texture = ExtResource("1_f6ksk")
@@ -184,41 +184,27 @@ tile_map_data = PackedByteArray("AAAZAAAAAAACAAAAAAAaAAAAAAACAAAAAAAbAAAAAAACAAA
 tile_set = SubResource("TileSet_d87fq")
 script = ExtResource("s_toggle")
 
-[node name="Checkpoint1" type="Area2D" parent="." unique_id=563102975]
+[node name="Checkpoint1" parent="." unique_id=563102975 instance=ExtResource("s_check")]
 position = Vector2(1250, 0)
-collision_mask = 2
-script = ExtResource("s_check")
 
-[node name="Checkpoint2" type="Area2D" parent="." unique_id=2141713457]
+[node name="Checkpoint2" parent="." unique_id=2141713457 instance=ExtResource("s_check")]
 position = Vector2(1760, 0)
-collision_mask = 2
-script = ExtResource("s_check")
 
-[node name="Checkpoint3" type="Area2D" parent="." unique_id=1998983426]
+[node name="Checkpoint3" parent="." unique_id=1998983426 instance=ExtResource("s_check")]
 position = Vector2(6993, 1)
-collision_mask = 2
-script = ExtResource("s_check")
 
-[node name="Checkpoint4" type="Area2D" parent="." unique_id=2069893521]
+[node name="Checkpoint4" parent="." unique_id=2069893521 instance=ExtResource("s_check")]
 position = Vector2(4346, 0)
-collision_mask = 2
-script = ExtResource("s_check")
 
-[node name="Checkpoint5" type="Area2D" parent="." unique_id=711330739]
+[node name="Checkpoint5" parent="." unique_id=711330739 instance=ExtResource("s_check")]
 position = Vector2(7522, -7)
-collision_mask = 2
-script = ExtResource("s_check")
 
-[node name="BridgeButton" type="Area2D" parent="." unique_id=1938588444 node_paths=PackedStringArray("target")]
+[node name="BridgeButton" parent="." unique_id=1938588444 node_paths=PackedStringArray("target") instance=ExtResource("s_button")]
 position = Vector2(1850, 0)
-collision_mask = 2
-script = ExtResource("s_button")
 target = NodePath("../BridgeTiles")
 
-[node name="SinkCameraZone" type="Area2D" parent="." unique_id=20065141]
+[node name="SinkCameraZone" parent="." unique_id=20065141 instance=ExtResource("s_zone")]
 position = Vector2(1512, 150)
-collision_mask = 2
-script = ExtResource("s_zone")
 size = Vector2(900, 500)
 
 [node name="Banane" parent="." unique_id=1870214517 instance=ExtResource("2_w8wmq")]

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dh588f8pmibpg"]
 
 [ext_resource type="Script" uid="uid://v0goqb6cb340" path="res://scripts/joueur.gd" id="1_r36ky"]
-[ext_resource type="Texture2D" uid="uid://cieql521esvf2" path="res://assets/banana_run_sheet.png" id="2_2y66e"]
-[ext_resource type="Texture2D" uid="uid://ckeksxfsctkmd" path="res://assets/banana_fly_sheet.png" id="3_dga13"]
-[ext_resource type="Texture2D" uid="uid://4nl3cbhlavvo" path="res://assets/fraise_run_sheet.png" id="3_ivebw"]
-[ext_resource type="Texture2D" uid="uid://b43jl6bwtmfoa" path="res://assets/fraise_slide_sheet.png" id="5_dga13"]
+[ext_resource type="Texture2D" uid="uid://bteugoxio5hd3" path="res://assets/banana_run_sheet.png" id="2_2y66e"]
+[ext_resource type="Texture2D" uid="uid://dcjg2btpyqck2" path="res://assets/banana_fly_sheet.png" id="3_dga13"]
+[ext_resource type="Texture2D" uid="uid://pc21ogcx2kc6" path="res://assets/fraise_run_sheet.png" id="3_ivebw"]
+[ext_resource type="Texture2D" uid="uid://bfgjeab16nr70" path="res://assets/fraise_slide_sheet.png" id="5_dga13"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dga13"]
 atlas = ExtResource("2_2y66e")

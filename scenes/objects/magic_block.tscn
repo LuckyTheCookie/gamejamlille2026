@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/magic_block.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/kenney_platformer.png" id="sheet"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(54, 54)
+
+[node name="MagicBlock" type="StaticBody2D"]
+texture_filter = 1
+script = ExtResource("script")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(27, 27)
+shape = SubResource("body")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(27, 27)
+scale = Vector2(3, 3)
+texture = ExtResource("sheet")
+region_enabled = true
+region_rect = Rect2(180, 0, 18, 18)
+
+[node name="Coin" type="Sprite2D" parent="."]
+position = Vector2(27, -20)
+scale = Vector2(3, 3)
+texture = ExtResource("sheet")
+region_enabled = true
+region_rect = Rect2(198, 126, 18, 18)
+visible = false
+
