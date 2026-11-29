@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hay_bale.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/hay_bale.png" id="image"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(108, 162)
+
+[sub_resource type="RectangleShape2D" id="sensor"]
+size = Vector2(156, 162)
+
+[node name="HayBale" type="StaticBody2D"]
+texture_filter = 1
+script = ExtResource("script")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(54, 81)
+shape = SubResource("body")
+
+[node name="Bales" type="Node2D" parent="."]
+
+[node name="Top" type="Sprite2D" parent="Bales"]
+position = Vector2(54, 27)
+scale = Vector2(3, 3)
+texture = ExtResource("image")
+
+[node name="Middle" type="Sprite2D" parent="Bales"]
+position = Vector2(54, 81)
+scale = Vector2(3, 3)
+texture = ExtResource("image")
+
+[node name="Bottom" type="Sprite2D" parent="Bales"]
+position = Vector2(54, 135)
+scale = Vector2(3, 3)
+texture = ExtResource("image")
+
+[node name="Sensor" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Sensor"]
+position = Vector2(54, 81)
+shape = SubResource("sensor")
