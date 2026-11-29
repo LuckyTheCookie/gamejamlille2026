@@ -25,6 +25,7 @@ func _on_body_entered(player: Node2D) -> void:
 
 func _catch(player: Node2D) -> void:
 	player.set_physics_process(false)
+	player.glide_sound.stop()
 	player.velocity = Vector2.ZERO
 	player.sprite.pause()
 	var side := -35.0 if players_inside.size() == 1 else 35.0

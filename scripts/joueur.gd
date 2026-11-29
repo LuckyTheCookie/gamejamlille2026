@@ -31,6 +31,7 @@ var spawn_point := Vector2.ZERO
 
 @onready var collision: CollisionShape2D = $Collision
 @onready var sprite: AnimatedSprite2D = $Sprite
+@onready var glide_sound: AudioStreamPlayer = $GlideSound
 
 
 func _ready() -> void:
@@ -68,6 +69,7 @@ func _physics_process(delta: float) -> void:
 			and Input.is_action_pressed(prefix + "_jump")
 	if is_gliding:
 		velocity.y = minf(velocity.y, glide_speed)
+	_update_glide_sound()
 
 	var camera := get_viewport().get_camera_2d()
 	if camera and camera.has_method("limit_speed"):
@@ -85,7 +87,15 @@ func _hit_ceiling() -> void:
 			hit.get_collider().hit()
 
 
+func _update_glide_sound() -> void:
+	if is_gliding and not glide_sound.playing:
+		glide_sound.play()
+	elif not is_gliding and glide_sound.playing:
+		glide_sound.stop()
+
+
 func respawn() -> void:
+	glide_sound.stop()
 	global_position = spawn_point
 	velocity = Vector2.ZERO
 	slide_timer = 0

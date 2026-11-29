@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dcjg2btpyqck2" path="res://assets/banana_fly_sheet.png" id="3_dga13"]
 [ext_resource type="Texture2D" uid="uid://pc21ogcx2kc6" path="res://assets/fraise_run_sheet.png" id="3_ivebw"]
 [ext_resource type="Texture2D" uid="uid://bfgjeab16nr70" path="res://assets/fraise_slide_sheet.png" id="5_dga13"]
+[ext_resource type="AudioStream" path="res://sons/glide.ogg" id="glide"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dga13"]
 atlas = ExtResource("2_2y66e")
@@ -123,3 +124,6 @@ script = ExtResource("1_r36ky")
 sprite_frames = SubResource("SpriteFrames_yk8aa")
 animation = &"fraise_slide"
 frame_progress = 0.48014632
+
+[node name="GlideSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("glide")

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/magic_block.tscn" id="s_magic_block"]
 [ext_resource type="Script" uid="uid://bouu1hfhs0jc" path="res://scripts/niveau.gd" id="s_niveau"]
 [ext_resource type="PackedScene" path="res://scenes/objects/puceron.tscn" id="s_puceron"]
+[ext_resource type="PackedScene" path="res://scenes/objects/story_book.tscn" id="s_story"]
 [ext_resource type="Script" uid="uid://dw3fsigcpw5al" path="res://scripts/tile_toggle.gd" id="s_toggle"]
 [ext_resource type="PackedScene" path="res://scenes/objects/camera_zone.tscn" id="s_zone"]
 
@@ -342,6 +343,9 @@ text = "Montez et sautez tous les deux
 dans le mixeur !"
 text_height = 200.0
 
+[node name="StoryBook" parent="." unique_id=2138080792 instance=ExtResource("s_story")]
+position = Vector2(5992, -1088)
+
 [node name="Banane" parent="." unique_id=1870214517 instance=ExtResource("2_w8wmq")]
 position = Vector2(200, 0)
 jump_force = 600.0
@@ -407,9 +411,3 @@ zoom_level = 0.5
 stream = ExtResource("music")
 volume_db = -10.0
 autoplay = true
-
-[node name="Key3" parent="." unique_id=1100662541 instance=ExtResource("s_key")]
-position = Vector2(8912, -80)
-
-[node name="Key4" parent="." unique_id=437909302 instance=ExtResource("s_key")]
-position = Vector2(8920, -24)

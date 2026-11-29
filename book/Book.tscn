@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="SpriteFrames" path="res://book/book_frames.tres" id="1"]
+[ext_resource type="Script" path="res://book/book.gd" id="2"]
+
+[node name="Book" type="AnimatedSprite2D"]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("1")
+animation = &"spread_0"
+script = ExtResource("2")
+spreads = 3
+open_on_ready = true
+spine_x = 0.0

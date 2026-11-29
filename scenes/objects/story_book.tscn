@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story_book.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/books.png" id="sheet"]
+[ext_resource type="PackedScene" path="res://book/Book.tscn" id="book"]
+
+[sub_resource type="RectangleShape2D" id="zone"]
+size = Vector2(100, 100)
+
+[sub_resource type="StyleBoxFlat" id="bubble"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 0.97, 0.9, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.25, 0.15, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="StoryBook" type="Area2D"]
+collision_mask = 2
+script = ExtResource("script")
+book_scene = ExtResource("book")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("zone")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -26)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("sheet")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_top = -96.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.25, 0.15, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("bubble")
+text = "Lire : S (banane) ou ↓ (fraise)"
+horizontal_alignment = 1
+
+[node name="Reader" type="CanvasLayer" parent="."]
+layer = 50
+visible = false
+
+[node name="Dim" type="ColorRect" parent="Reader"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Pages" type="Node2D" parent="Reader"]
+position = Vector2(576, 324)
+
+[node name="Help" type="Label" parent="Reader"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.25, 0.15, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("bubble")
+text = "Q / D ou ← / → : tourner les pages     S ou ↓ : fermer"
+horizontal_alignment = 1
