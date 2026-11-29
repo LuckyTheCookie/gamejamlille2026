@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bew5im2txerv"]
+
+[ext_resource type="Texture2D" uid="uid://cfw73u8lm1q0n" path="res://assets/background_sky.png" id="1_iiqoh"]
+
+[node name="Background" type="Parallax2D" unique_id=1704397613]
+z_index = -20
+scroll_scale = Vector2(0.4, 1)
+repeat_size = Vector2(576, 0)
+repeat_times = 8
+
+[node name="Sky" type="Sprite2D" parent="." unique_id=1283612750]
+texture_filter = 1
+position = Vector2(0, -1244)
+scale = Vector2(6, 6)
+texture = ExtResource("1_iiqoh")
+centered = false

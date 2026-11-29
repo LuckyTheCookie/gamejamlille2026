@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dwchucfgwcya1"]
 
+[ext_resource type="PackedScene" uid="uid://bew5im2txerv" path="res://scenes/objects/background.tscn" id="2_6mvqf"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fall_zone.tscn" id="17_6mvqf"]
-[ext_resource type="Texture2D" uid="uid://cfw73u8lm1q0n" path="res://assets/background_sky.png" id="bg"]
 [ext_resource type="Script" uid="uid://ce5wkxy7is1c0" path="res://scripts/camera.gd" id="camera"]
 [ext_resource type="PackedScene" path="res://scenes/objects/camera_zone.tscn" id="camera_zone"]
 [ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="checkpoint"]
@@ -22,18 +22,7 @@
 script = ExtResource("level")
 fall_limit = 500.0
 
-[node name="Background" type="Parallax2D" parent="." unique_id=1494265490]
-z_index = -20
-scroll_scale = Vector2(0.4, 1)
-repeat_size = Vector2(576, 0)
-repeat_times = 8
-
-[node name="Sky" type="Sprite2D" parent="Background" unique_id=5077667]
-texture_filter = 1
-position = Vector2(0, -1244)
-scale = Vector2(6, 6)
-texture = ExtResource("bg")
-centered = false
+[node name="Background" parent="." unique_id=1704397613 instance=ExtResource("2_6mvqf")]
 
 [node name="Decor" type="TileMapLayer" parent="." unique_id=860147975]
 texture_filter = 1
