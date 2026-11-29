@@ -19,7 +19,7 @@ func _on_body_entered(_player: Node2D) -> void:
 	if is_collected:
 		return
 	is_collected = true
-	Sounds.play("coin")
+	Sounds.play("magic_block")
 	var tween := create_tween().set_parallel()
 	tween.tween_property(self, "position:y", position.y - 40, 0.3)
 	tween.tween_property(self, "modulate:a", 0.0, 0.3)

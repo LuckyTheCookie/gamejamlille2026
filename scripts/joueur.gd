@@ -62,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed(prefix + "_jump") and coyote_timer > 0 and not is_crouching:
 		velocity.y = -jump_force
 		coyote_timer = 0
-		Sounds.play("jump")
+		Sounds.play("jump_" + character)
 
 	is_gliding = can_glide and not is_on_floor() and velocity.y > 0 \
 			and Input.is_action_pressed(prefix + "_jump")
