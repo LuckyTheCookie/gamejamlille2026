@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scripts/blender.gd" id="script"]
 [ext_resource type="Texture2D" uid="uid://6yoq15p7pjd2" path="res://assets/blender_sprite_sheet.png" id="sheet"]
-[ext_resource type="AudioStream" path="res://sons/outro.ogg" id="outro"]
 
 [sub_resource type="RectangleShape2D" id="mouth"]
 size = Vector2(170, 330)
@@ -20,42 +19,3 @@ texture_filter = 1
 position = Vector2(26, -192.5)
 scale = Vector2(3.5, 3.5)
 texture = ExtResource("sheet")
-
-[node name="Outro" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("outro")
-
-[node name="EndScreen" type="CanvasLayer" parent="."]
-layer = 100
-visible = false
-
-[node name="Black" type="ColorRect" parent="EndScreen"]
-modulate = Color(1, 1, 1, 0)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Texts" type="VBoxContainer" parent="EndScreen"]
-modulate = Color(1, 1, 1, 0)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 24
-alignment = 1
-
-[node name="Title" type="Label" parent="EndScreen/Texts"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 72
-text = "Fin du chapitre 1"
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="EndScreen/Texts"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.35, 1)
-theme_override_font_sizes/font_size = 32
-text = "À suivre..."
-horizontal_alignment = 1
