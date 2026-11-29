@@ -17,6 +17,7 @@
 [ext_resource type="TileSet" uid="uid://cjmc0bab2b32u" path="res://assets/kenney_tileset.tres" id="tiles"]
 [ext_resource type="PackedScene" path="res://scenes/objects/tip.tscn" id="tip"]
 [ext_resource type="Script" uid="uid://dw3fsigcpw5al" path="res://scripts/tile_toggle.gd" id="toggle"]
+[ext_resource type="AudioStream" path="res://sons/AccordAurelio.ogg" id="music"]
 
 [node name="Level2" type="Node2D" unique_id=2134092214]
 script = ExtResource("level")
@@ -263,3 +264,7 @@ max_zoom = 1.1
 [node name="FallZoneWater" parent="." unique_id=383765535 instance=ExtResource("17_6mvqf")]
 position = Vector2(1000, 216)
 size = Vector2(403.07, 100)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+autoplay = true
